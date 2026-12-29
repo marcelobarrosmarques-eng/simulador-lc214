@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador LC 214: preciso pagar IBS e CBS?</title>
+<meta name="claude:search" content="Simulador gratuito que responde se um trabalhador ou prestador de serviço pessoa física passa a pagar IBS e CBS com a reforma tributária da LC 214/2025, se precisa de CNPJ e de nota fiscal. A pessoa responde perguntas sobre vínculo, atividade e renda e recebe o resultado na hora, com estimativa do tributo. Também desfaz boatos sobre a reforma. Calculadora e checklist em azul-marinho e dourado.">
+<meta name="description" content="Descubra em 1 minuto se a reforma tributária (LC 214/2025) faz você pagar IBS e CBS, ter CNPJ ou emitir nota fiscal.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314274E'/%3E%3Cpath d='M18 33l9 9 19-20' stroke='%23C9A227' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--navy:#14274E;--gold:#C9A227;--ink:#16202f;--mut:#566175;--line:#d9dee8;--bg:#ffffff;--tint:#f2f4f8;--ok:#1f7a4d;--okbg:#e7f4ed;--warn:#8a5a00;--warnbg:#fbf1d6;--no:#a1262b;--nobg:#fbe8e8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Calibri,Carlito,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip;color-scheme:light}
+h1,h2,h3{font-family:Cambria,Caladea,Georgia,serif;line-height:1.1;margin:0}
+a{color:var(--navy)}
+header{background:var(--navy);color:#fff;padding:28px 16px 30px}
+.wrap{max-width:1180px;margin:0 auto}
+header h1{font-size:clamp(30px,5vw,48px)}
+header p{margin:10px 0 0;max-width:62ch;color:#dbe1ee;font-size:17px}
+.credit{font-size:14px;color:var(--gold);margin:0 0 14px}
+.credit a{color:var(--gold)}
+.alert{background:var(--gold);color:var(--navy);padding:10px 16px;font-weight:700}
+main{padding:26px 16px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:0;margin:0 0 22px;padding:0}
+legend{font-family:Cambria,Caladea,Georgia,serif;font-size:20px;font-weight:700;color:var(--navy);margin-bottom:8px;padding:0}
+.hint{color:var(--mut);font-size:14px;margin:-2px 0 10px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer;min-height:44px}
+.opt:has(input:checked){border-color:var(--navy);background:var(--tint)}
+.opt input{margin-top:4px;accent-color:var(--navy);width:18px;height:18px;flex:none}
+.opt small{display:block;color:var(--mut)}
+select,input[type=number]{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #b9c1d1;border-radius:10px;background:#fff;color:var(--ink);min-height:44px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+.hide{display:none}
+#res{position:sticky;top:16px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+@media(max-width:860px){#res{position:static}}
+.verdict{padding:20px 20px 18px}
+.verdict.ok{background:var(--okbg);color:var(--ok)}
+.verdict.warn{background:var(--warnbg);color:var(--warn)}
+.verdict.no{background:var(--nobg);color:var(--no)}
+.verdict.neu{background:var(--tint);color:var(--navy)}
+.verdict span{font-size:14px;font-weight:700}
+.verdict h2{font-size:clamp(24px,3.4vw,32px);margin-top:4px}
+.body{padding:18px 20px 20px}
+.checks{list-style:none;padding:0;margin:0 0 14px}
+.checks li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.checks li:last-child{border:0}
+.checks b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#fff}
+.y{background:var(--no)}.n{background:var(--ok)}.m{background:var(--warn)}
+.est{background:var(--navy);color:#fff;border-radius:12px;padding:14px 16px;margin:6px 0 14px}
+.est strong{font-family:Cambria,Caladea,Georgia,serif;font-size:30px;color:var(--gold);display:block}
+.est small{color:#c8d0e0}
+.note{font-size:14px;color:var(--mut)}
+section{padding:30px 16px;border-top:1px solid var(--line)}
+section h2{font-size:clamp(24px,3.5vw,32px);color:var(--navy);margin-bottom:16px}
+.myths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.myth{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.myth q{display:block;font-style:italic;color:var(--mut);margin-bottom:6px}
+.myth b{color:var(--navy)}
+.lim{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.lim div{background:var(--tint);border-radius:12px;padding:14px 16px}
+.lim strong{display:block;font-family:Cambria,Caladea,Georgia,serif;font-size:26px;color:var(--navy)}
+details{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px}
+.steps>div{border:1px solid var(--line);border-radius:14px;padding:18px 18px 8px}
+.steps h3{font-size:22px;color:var(--navy);margin-bottom:4px}
+.steps p.when{color:var(--mut);font-size:14px;margin:0 0 10px}
+ol.st{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.st li{counter-increment:s;position:relative;padding:0 0 12px 40px}
+ol.st li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold);font-weight:700;display:grid;place-items:center;font-size:14px}
+.go{display:inline-block;margin:4px 0 12px;padding:11px 16px;border-radius:10px;background:var(--gold);color:var(--navy);font-weight:700;text-decoration:none;min-height:44px}
+.go:hover{filter:brightness(.95)}
+
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline;margin:0 0 14px}
+.top .credit{margin:0}
+.visits{font-size:14px;color:#dbe1ee}
+.visits b{color:var(--gold)}
+#bar{display:none}
+@media(max-width:860px){
+header{padding:20px 16px 22px}
+header p{font-size:16px}
+main{padding:20px 16px 90px}
+section{padding:24px 16px}
+.verdict{padding:16px}
+.body{padding:14px 16px 16px}
+.est strong{font-size:26px}
+#bar{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 14px;border-radius:14px;background:var(--navy);color:#fff;box-shadow:0 6px 24px rgba(20,39,78,.35);text-decoration:none;min-height:52px;transition:transform .2s,opacity .2s}
+#bar.off{transform:translateY(140%);opacity:0;pointer-events:none}
+#bar i{flex:none;width:12px;height:12px;border-radius:50%}
+#bar span{flex:1;font-size:15px;line-height:1.25;font-weight:700}
+#bar em{flex:none;font-style:normal;color:var(--navy);background:var(--gold);border-radius:8px;padding:6px 10px;font-size:14px;font-weight:700}
+}
+@media(max-width:420px){header h1{font-size:28px}legend{font-size:18px}.opt{padding:10px}}
+footer{background:var(--navy);color:#dbe1ee;padding:24px 16px;font-size:14px}
+footer a{color:var(--gold)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="top"><p class="credit">Elaborado por Marcelo Barros Marques · <a href="https://marcelomarques221979.substack.com/">marcelomarques221979.substack.com</a></p><p class="visits hide" id="visits">Acessos: <b id="vcount"></b></p></div>
+<h1>Reforma tributária: eu vou ter que pagar IBS e CBS?</h1>
+<p>Responda às perguntas e veja na hora se a LC 214/2025 faz você pagar os novos tributos, ter CNPJ ou emitir nota fiscal. Muita coisa que circula nas redes não vale para quem tem salário, é MEI ou ganha pouco.</p>
+</div></header>
+<div class="alert"><div class="wrap">A cobrança da CBS e do IBS começa em 1º de março de 2027. Até lá, nada é recolhido.</div></div>
+
+<main><div class="wrap grid">
+<form id="f" novalidate>
+<fieldset>
+<legend>1. Como você ganha dinheiro com o seu trabalho?</legend>
+<label class="opt"><input type="radio" name="vin" id="v-clt" value="clt"><span>Tenho carteira assinada<small>Inclui empregada doméstica registrada</small></span></label>
+<label class="opt"><input type="radio" name="vin" id="v-serv" value="serv"><span>Sou servidor público ou aposentado/pensionista</span></label>
+<label class="opt"><input type="radio" name="vin" id="v-aut" value="aut" checked><span>Trabalho por conta própria<small>Diarista, autônomo, freelancer, profissional liberal, motorista de app</small></span></label>
+<label class="opt"><input type="radio" name="vin" id="v-mei" value="mei"><span>Tenho MEI</span></label>
+<label class="opt"><input type="radio" name="vin" id="v-emp" value="emp"><span>Tenho empresa (ME, EPP ou outra)</span></label>
+</fieldset>
+
+<div id="autq">
+<fieldset>
+<legend>2. Esse trabalho é frequente?</legend>
+<label class="opt"><input type="radio" name="hab" id="h-sim" value="sim" checked><span>Sim, é uma atividade regular ou a minha profissão</span></label>
+<label class="opt"><input type="radio" name="hab" id="h-nao" value="nao"><span>Não, foi algo isolado<small>Ex.: vender um bem usado, uma ajuda pontual fora de qualquer profissão</small></span></label>
+</fieldset>
+
+<div id="habq">
+<fieldset>
+<legend>3. Qual é a sua atividade?</legend>
+<select id="atv" aria-label="Atividade">
+<option value="dom">Diarista, faxineira, passadeira, cozinheira</option>
+<option value="bel">Manicure, cabeleireira, esteticista, barbeiro</option>
+<option value="obra">Eletricista, encanador, pedreiro, pintor, marceneiro</option>
+<option value="app">Motorista de aplicativo ou entregador</option>
+<option value="ven">Vendas, artesanato, costura, comida caseira</option>
+<option value="adv">Advogado(a)</option>
+<option value="int">Engenheiro(a), arquiteto(a), contador(a), economista, administrador(a), assistente social</option>
+<option value="sau">Médico(a), dentista, psicólogo(a), fisioterapeuta, nutricionista</option>
+<option value="out">Outra atividade</option>
+</select>
+<div id="outq" class="hide" style="margin-top:12px">
+<p class="hint">A sua ocupação está na lista de ocupações permitidas ao MEI? Confira no Portal do Empreendedor (gov.br/mei).</p>
+<select id="perm" aria-label="Ocupação permitida ao MEI">
+<option value="sim">Sim, é permitida ao MEI</option>
+<option value="nao">Não é permitida ao MEI</option>
+<option value="ns">Não sei</option>
+</select>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>4. Quanto você recebe por mês com essa atividade?</legend>
+<p class="hint">Valor bruto médio, antes de descontar gastos. Some tudo o que recebe trabalhando por conta própria.</p>
+<div class="row">
+<input type="number" id="ren" min="0" step="50" value="3000" inputmode="decimal" aria-label="Renda mensal bruta em reais">
+<select id="ano" aria-label="Ano">
+<option value="2027">Ano de 2027</option>
+<option value="2028">Ano de 2028</option>
+</select>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>5. Você é sócio, titular ou administrador de alguma empresa?</legend>
+<label class="opt"><input type="radio" name="soc" id="s-nao" value="nao" checked><span>Não</span></label>
+<label class="opt"><input type="radio" name="soc" id="s-sim" value="sim"><span>Sim</span></label>
+</fieldset>
+</div>
+</div>
+</form>
+
+<aside id="res" aria-live="polite"></aside>
+</div></main>
+
+<section><div class="wrap">
+<h2>Os limites que decidem tudo</h2>
+<div class="lim">
+<div><strong>R$ 55 mil/ano</strong>Abaixo disso, em 2027, quem não é MEI e exerce ocupação permitida ao MEI é <b>nanoempreendedor</b>: não paga IBS nem CBS. Dá cerca de R$ 4.583 por mês.</div>
+<div><strong>R$ 70 mil/ano</strong>Limite do nanoempreendedor em 2028, porque o teto do MEI sobe para R$ 140 mil (LC 238/2026).</div>
+<div><strong>R$ 110 mil/ano</strong>Teto do MEI em 2027. Quem fica abaixo pode ser MEI e pagar só o valor fixo do DAS.</div>
+<div><strong>10,5%</strong>Soma de CBS (10,4%) e IBS (0,1%) em 2027 para quem é contribuinte, antes das reduções e dos créditos.</div>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<h2>Sou contribuinte: como tirar o CNPJ e emitir nota</h2>
+<p class="hint" style="margin-bottom:18px">Para quem o simulador apontou como contribuinte do IBS e da CBS. Diaristas, manicures, eletricistas e outros nanoempreendedores abaixo do limite não precisam fazer nada disso.</p>
+<div class="steps">
+<div>
+<h3>1. Inscrição no CNPJ da pessoa física</h3>
+<p class="when">Exigida desde 1º/01/2027. Sem multa para quem se regularizar até 28/02/2027. É gratuita e não transforma você em empresa.</p>
+<ol class="st">
+<li>Tenha uma conta gov.br nível <b>prata ou ouro</b>. Se a sua for bronze, eleve o nível no aplicativo gov.br (por exemplo, com validação facial ou pelo banco).</li>
+<li>Entre no <b>Portal de Serviços da Receita Federal</b> e abra o aplicativo <b>"CNPJ Pessoa Física com Atividade Econômica"</b>.</li>
+<li>Escolha a categoria. Para quem presta serviço por conta própria, é <b>Profissional liberal/autônomo</b>.</li>
+<li>Informe a ocupação, a forma de atuação (estabelecimento fixo, internet ou atendimento no cliente), telefone, e-mail, endereço de correspondência e endereço da atividade. Parte dos dados vem dos cadastros do governo, com a sua ciência.</li>
+<li>Se a profissão exige registro em conselho (OAB, CRM, CRO, CREA, CRC etc.), preencha a <b>autodeclaração de regularidade</b> no próprio pedido.</li>
+<li>Envie e guarde o número do CNPJ. Ele vale para uma ocupação em um endereço; para mudar de ocupação, é preciso dar baixa e fazer nova inscrição. Um procurador pode assinar por você.</li>
+</ol>
+</div>
+<div>
+<h3>2. Emissão da nota fiscal de serviço (NFS-e)</h3>
+<p class="when">Com destaque de CBS e IBS desde 1º/01/2027. Em janeiro e fevereiro o destaque é de teste; a cobrança começa em 1º/03/2027.</p>
+<ol class="st">
+<li>Acesse o <b>Emissor Nacional da NFS-e</b> (gov.br/nfse), pelo site ou pelo aplicativo, com a conta gov.br. Se a sua prefeitura usa sistema próprio de nota, confirme com ela onde emitir.</li>
+<li>Emita a nota com o seu CNPJ de pessoa física, para cada serviço prestado.</li>
+<li>Informe quem contratou (CPF ou CNPJ), a descrição do serviço e o valor.</li>
+<li>Destaque <b>CBS de 10,4%</b> e <b>IBS de 0,1%</b> em 2027, aplicando a redução da sua atividade, se houver (30% para profissões do art. 127; 60% para serviços de saúde e educação listados). A calculadora da reforma, integrada ao emissor, ajuda a conferir.</li>
+<li>Se o cliente for órgão público, indique na nota que é compra governamental: valem regras e redutor próprios.</li>
+<li>O ISS da prefeitura continua como hoje e também aparece na nota.</li>
+</ol>
+</div>
+<div>
+<h3>3. Pagamento dos tributos</h3>
+<p class="when">A partir das notas de março de 2027.</p>
+<ol class="st">
+<li>A Receita apura a CBS e o Comitê Gestor apura o IBS a partir das notas emitidas e das notas de compra com crédito.</li>
+<li>Para as apurações de janeiro a outubro de 2027 há prazos transitórios e mais longos (Ato Conjunto RFB/CGIBS nº 15/2026).</li>
+<li>Guarde as notas das compras ligadas à atividade: elas geram crédito e reduzem o valor a pagar.</li>
+<li>Na dúvida sobre apuração e prazos, procure um contador.</li>
+</ol>
+</div>
+<div>
+<h3>Alternativa: virar MEI</h3>
+<p class="when">Só para atividades permitidas ao MEI e renda de até R$ 110 mil em 2027.</p>
+<ol class="st">
+<li>Confira se a sua ocupação está na lista do MEI e se você não é sócio de outra empresa.</li>
+<li>Formalize-se gratuitamente no <b>Portal do Empreendedor</b> (gov.br/mei), com a conta gov.br.</li>
+<li>Pague o valor fixo mensal do DAS. Como MEI, você não recolhe CBS e IBS à parte nem precisa do CNPJ da pessoa física para essa atividade.</li>
+</ol>
+</div>
+</div>
+<p class="note" style="margin-top:14px">Fonte do passo a passo do CNPJ: Receita Federal, Guia CNPJ para Pessoas Físicas, versão 1.2 (dez/2026). Os sistemas são implantados em etapas e as telas podem mudar.</p>
+</div></section>
+
+<section><div class="wrap">
+<h2>O que é verdade no que circula nas redes</h2>
+<div class="myths" id="myths"></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Dúvidas comuns</h2>
+<details><summary>Quem tem carteira assinada paga IBS ou CBS sobre o salário?</summary><p>Não. O salário de quem é empregado não é fato gerador desses tributos (LC 214/2025, art. 6º). Imposto de Renda e INSS continuam como estão.</p></details>
+<details><summary>Diarista é empregada doméstica?</summary><p>Quem trabalha até dois dias por semana para a mesma família é diarista, sem vínculo de emprego (LC 150/2015, art. 1º). Nesse caso, responda como quem trabalha por conta própria.</p></details>
+<details><summary>Por que advogado, médico, dentista ou engenheiro não pode ser nanoempreendedor?</summary><p>Para ser nanoempreendedor, não basta ganhar pouco: a atividade precisa estar entre as ocupações permitidas ao MEI (Anexo XI da Resolução CGSN 140/2018). É o que diz a Receita Federal no Guia CNPJ para Pessoas Físicas (versão 1.2, dez/2026), com base na LC 214/2025, art. 26, IV. Ser profissão regulamentada não impede por si só, mas advocacia, medicina, odontologia e engenharia, por exemplo, não estão na lista. Nesses casos, quem atua como pessoa física com habitualidade é contribuinte qualquer que seja a renda.</p></details>
+<details><summary>O que é o "CNPJ técnico" da pessoa física?</summary><p>É a inscrição da pessoa física contribuinte no CNPJ, só para IBS e CBS. Não transforma ninguém em empresa e não muda IR nem INSS. É exigida desde 1º/01/2027, com regularização sem multa até 28/02/2027. O pedido é gratuito, feito no aplicativo "CNPJ Pessoa Física com Atividade Econômica", no Portal de Serviços da Receita Federal, com conta gov.br prata ou ouro. Profissões com conselho de classe preenchem uma autodeclaração de regularidade. Nanoempreendedores, como diaristas, manicures e eletricistas abaixo do limite, não precisam se inscrever.</p></details>
+<details><summary>Quem é contribuinte vai pagar 10,5% sobre tudo o que recebe?</summary><p>Não necessariamente. O tributo é cobrado "por fora" e pode ser repassado no preço. Compras com nota fiscal para a atividade geram crédito que reduz o valor a pagar. Algumas profissões têm redução de 30% e alguns serviços de saúde e educação têm redução de 60%.</p></details>
+<details><summary>Quem aluga imóvel como pessoa física paga?</summary><p>Só é contribuinte quem atende, ao mesmo tempo, a dois requisitos: alugar 4 ou mais imóveis distintos e ter receita anual de aluguéis acima de R$ 260,5 mil (valor atualizado até outubro de 2026). Para 2027, contam as operações de 2026; se a receita passar o limite em mais de 20%, a pessoa vira contribuinte no próprio ano. Quem não atende aos dois requisitos não paga IBS nem CBS sobre o aluguel e não precisa de CNPJ por isso.</p></details>
+<details><summary>E o ISS que a prefeitura cobra hoje?</summary><p>Continua igual até 2028. De 2029 a 2032 ele diminui aos poucos e é extinto em 2033, substituído pelo IBS.</p></details>
+</div></section>
+
+<a id="bar" class="off" href="#res" aria-label="Ver o resultado"><i id="bardot"></i><span id="bartxt"></span><em>Ver</em></a>
+<footer><div class="wrap">
+<p><b>Caráter informativo.</b> Este simulador resume as regras da LC 214/2025 e normas posteriores, na situação de 29/12/2026. Ele não substitui a orientação de um contador e não cobre todos os casos (empresas, regimes específicos, início de atividade no meio do ano, entre outros). Normas e interpretações ainda podem mudar.</p>
+<p>Fontes: <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm">LC 214/2025</a> · <a href="https://planalto.gov.br/ccivil_03/projetos/ato_2023_2026/2026/plp/plp-186.htm">LC 238/2026 (novo teto do MEI)</a> · Resolução do Senado nº 61/2026 (CBS de 2027) · <a href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs">Comunicado conjunto Receita Federal e CGIBS (24/12/2026)</a> · Receita Federal, Guia CNPJ para Pessoas Físicas, versão 1.2 (dez/2026)</p>
+<p>Elaborado por Marcelo Barros Marques · <a href="https://marcelomarques221979.substack.com/">Substack</a><span class="hide" id="visits2"> · Acessos: <b id="vcount2"></b></span></p>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const ATV={dom:{n:'diarista',mei:1,red:0},bel:{n:'serviços de beleza',mei:1,red:0},obra:{n:'serviços de obra e reparos',mei:1,red:0},app:{n:'motorista ou entregador de aplicativo',mei:1,red:0,app:1},ven:{n:'vendas e produção própria',mei:1,red:0},adv:{n:'advocacia',mei:0,red:.3},int:{n:'profissão intelectual regulamentada',mei:0,red:.3},sau:{n:'serviço de saúde de nível superior, como medicina e odontologia',mei:0,red:.6,maybe:1},out:{n:'outra atividade',mei:null,red:0}};
+const LIM={2027:{nano:55000,mei:110000},2028:{nano:70000,mei:140000}};
+const RATE=.105;
+const MYTHS=[
+['"Todo trabalhador vai pagar 10,5% a mais."','Falso. Quem tem carteira assinada, servidores, aposentados e nanoempreendedores não são contribuintes do IBS e da CBS.'],
+['"Diarista vai ter que abrir CNPJ e emitir nota."','Depende da renda. Diarista que não é MEI e recebe menos de R$ 55 mil por ano em 2027 é nanoempreendedora: não precisa de CNPJ nem de nota para IBS e CBS.'],
+['"O MEI vai pagar imposto novo à parte."','Falso. O MEI continua pagando só o valor fixo mensal do DAS, salvo se optar pelo regime regular.'],
+['"A cobrança começa em janeiro."','Falso. Pelo acordo homologado no STF, a cobrança da CBS e do IBS começa em 1º de março de 2027.'],
+['"Vai mudar o Imposto de Renda e o INSS."','Falso. A reforma do consumo não altera IR nem contribuição ao INSS.'],
+['"Profissional liberal com pouca renda está isento."','Nem sempre. Advogado, médico, dentista, engenheiro e outras atividades fora da lista do MEI são contribuintes como pessoa física mesmo com renda baixa, segundo o guia da Receita Federal.']
+];
+$('myths').innerHTML=MYTHS.map(([q,a])=>`<div class="myth"><q>${q}</q><b>${a.split('.')[0]}.</b>${a.slice(a.indexOf('.')+1)}</div>`).join('');
+
+const li=(c,t)=>`<li><b class="${c}">${c==='y'?'!':c==='n'?'✓':'?'}</b><span>${t}</span></li>`;
+const card=(cls,tag,title,items,extra='')=>`<div class="verdict ${cls}"><span>${tag}</span><h2>${title}</h2></div><div class="body"><ul class="checks">${items.join('')}</ul>${extra}</div>`;
+
+function calc(){
+const vin=document.querySelector('[name=vin]:checked').value;
+$('autq').classList.toggle('hide',vin!=='aut');
+const hab=document.querySelector('[name=hab]:checked').value;
+$('habq').classList.toggle('hide',hab!=='sim');
+const atvK=$('atv').value; $('outq').classList.toggle('hide',atvK!=='out');
+let h='';
+if(vin==='clt'||vin==='serv'){
+h=card('ok','Resultado','Você não paga IBS nem CBS sobre o que recebe',[li('n','Salário, aposentadoria e pensão não são tributados pelo IBS e pela CBS.'),li('n','Não precisa de CNPJ nem de nota fiscal por isso.'),li('n','IR e INSS continuam iguais.')],'<p class="note">Se você também faz algum trabalho por conta própria, marque "Trabalho por conta própria" para simular essa parte.</p>');
+}else if(vin==='mei'){
+h=card('ok','Resultado','Como MEI, você continua no valor fixo do DAS',[li('n','Não destaca nem recolhe IBS e CBS à parte, salvo se optar pelo regime regular.'),li('n','Já tem CNPJ; nada muda no cadastro por causa da reforma.'),li('m','Fique dentro do teto: R$ 110 mil em 2027 e R$ 140 mil em 2028.')],'<p class="note">Se a maioria dos seus clientes for empresa, vale conversar com um contador: no regime regular eles aproveitam crédito do tributo.</p>');
+}else if(vin==='emp'){
+h=card('neu','Resultado','Empresas têm regras próprias',[li('m','No Simples Nacional, o IBS e a CBS entram no DAS, com opção de recolher por fora.'),li('m','Fora do Simples, a empresa é contribuinte do regime regular.')],'<p class="note">Este simulador é voltado a pessoas físicas. Para empresas, procure seu contador.</p>');
+}else if(hab==='nao'){
+h=card('ok','Resultado','Atividade eventual não gera IBS nem CBS',[li('n','Só é contribuinte quem atua com frequência, em volume de negócio ou como profissão (LC 214, art. 21).'),li('n','Vender um bem usado ou fazer algo pontual não exige CNPJ nem nota.')],'<p class="note">Se isso passar a se repetir, simule de novo marcando "atividade regular".</p>');
+}else{
+const a=ATV[atvK];const ano=$('ano').value;const L=LIM[ano];
+const mens=Math.max(0,parseFloat($('ren').value)||0);const anual=mens*12;
+const consid=a.app?anual*.25:anual;
+const soc=document.querySelector('[name=soc]:checked').value==='sim';
+let perm=a.mei; if(atvK==='out'){const p=$('perm').value;perm=p==='sim'?1:p==='nao'?0:null}
+const nano=perm===1&&!soc&&consid<L.nano;
+const appNote=a.app?`<p class="note">Para motorista e entregador de aplicativo, a lei considera só 25% do valor recebido no cálculo do limite: ${brl(anual)} por ano conta como ${brl(consid)}.</p>`:'';
+if(perm===null){
+h=card('neu','Resultado','Confira primeiro se a sua ocupação é permitida ao MEI',[li('m',`Se for permitida e você receber menos de ${brl(L.nano)} por ano, é nanoempreendedor e não paga.`),li('m','Se não for permitida, você é contribuinte como pessoa física, qualquer que seja a renda.')],'<p class="note">A lista oficial está no Portal do Empreendedor (gov.br/mei), Anexo XI da Resolução CGSN 140/2018.</p>');
+}else if(nano){
+h=card('ok','Resultado','Você é nanoempreendedor: não paga IBS nem CBS',[li('n','Não é contribuinte do IBS e da CBS (LC 214, art. 26, IV).'),li('n','Não precisa de CNPJ para isso (dispensa até 31/12/2028).'),li('n','Não precisa emitir nota fiscal de IBS e CBS.'),li('m',`Atenção ao limite: menos de ${brl(L.nano)} por ano em ${ano}. Sua renda anual ${a.app?'considerada':'estimada'} é ${brl(consid)}.`)],appNote+'<p class="note">Regras do ISS da prefeitura, IR e INSS continuam como hoje. Você pode optar pelo regime regular, se quiser dar crédito a clientes empresas.</p>');
+}else{
+const r=a.red;const tax=mens*RATE*(1-r);
+const why=soc?'Como sócio ou titular de empresa, você não pode ser nanoempreendedor.':perm===0?`A sua atividade (${a.n}) não é permitida ao MEI; por isso não pode ser nanoempreendedor, mesmo com renda baixa.`:`Sua renda considerada (${brl(consid)} por ano) passa do limite de ${brl(L.nano)} do nanoempreendedor em ${ano}.`;
+const canMei=perm===1&&!soc&&anual<=L.mei;
+const redTxt=r?(a.maybe?`Considerada a redução de 60% para serviços de saúde do Anexo III da LC 214; confirme se o seu serviço está na lista.`:`Considerada a redução de 30% para profissões regulamentadas (LC 214, art. 127).`):'Sem redução de alíquota para essa atividade.';
+const items=[li('y',why),li('y','Precisa de inscrição gratuita no CNPJ como pessoa física, exigida desde 1º/01/2027 (sem multa até 28/02/2027), pelo app da Receita com conta gov.br prata ou ouro.'),li('y','Precisa emitir nota fiscal com destaque de CBS e IBS.'),li('y','Recolhe CBS e IBS a partir de 1º/03/2027.')];
+if(canMei)items.push(li('m',`Alternativa: como sua renda fica abaixo de ${brl(L.mei)} por ano, você pode virar MEI e pagar só o valor fixo do DAS.`));
+const est=`<div class="est"><small>Estimativa mensal de CBS + IBS em 2027, antes dos créditos</small><strong>${brl(tax)}</strong><small>${brl(mens)} × 10,5%${r?` × (1 − ${r*100}%)`:''}. ${redTxt}</small></div>`;
+h=card('no','Resultado','Você passa a ser contribuinte do IBS e da CBS',items,appNote+est+'<a class="go" href="#passos">Como tirar o CNPJ e emitir nota</a><p class="note">O tributo é cobrado por fora e pode ser repassado no preço. Compras com nota para a atividade geram crédito e reduzem o valor. '+(ano==='2028'?'A alíquota de 2028 ainda não foi fixada; a estimativa usa a de 2027. ':'')+'Alternativas: continuar como pessoa física no regime regular ou abrir empresa no Simples Nacional, se a atividade for permitida. Procure um contador para comparar.</p>');
+}
+}
+$('res').innerHTML=h;
+const v=$('res').querySelector('.verdict');if(v){const col={ok:'#3fbf7f',warn:'#e0a526',no:'#e05a5f',neu:'#c9d0dd'};const k=['ok','warn','no','neu'].find(c=>v.classList.contains(c));$('bardot').style.background=col[k];$('bartxt').textContent=v.querySelector('h2').textContent;}
+}
+$('f').addEventListener('input',calc);$('f').addEventListener('change',calc);
+$('f').addEventListener('submit',e=>e.preventDefault());
+calc();
+const bar=$('bar');let resIn=false,formIn=true;
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.target.id==='res')resIn=e.isIntersecting;else formIn=e.isIntersecting}bar.classList.toggle('off',resIn||!formIn)},{threshold:0.15});
+io.observe($('res'));io.observe($('f'));
+const GC='simulador-lc214';
+fetch('https://'+GC+'.goatcounter.com/counter/TOTAL.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{const n=parseInt(String(d.count).replace(/\D/g,''),10);if(!n)return;const t=n.toLocaleString('pt-BR');$('vcount').textContent=t;$('vcount2').textContent=t;$('visits').classList.remove('hide');$('visits2').classList.remove('hide')}).catch(()=>{});
+}
+</script>
+<script data-goatcounter="https://simulador-lc214.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
